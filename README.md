@@ -44,13 +44,20 @@ If you repeat the demo, choose a fresh output directory (such as `agent-demo-02`
 
 ## See the workflow
 
+![Static CAD preview of the synthetic mounting plate, DIN rails, component tags, cable ducts and dimensions](docs/assets/panel-demo-poster.png)
+
+<details>
+<summary>Watch the eight-stage animated walkthrough (GIF, 6 MB; optional motion)</summary>
+
 ![Eight-stage red, black and white CAD walkthrough: animated component placement, close-ups, dimensioned mounting plate, BOM and native DWG readback](docs/assets/panel-demo.gif)
+
+</details>
 
 **26/26 components placed · 571 typed CAD operations · 586 readback checks · 0 layout violations**
 
 The animation uses the actual, code-generated stage drawings: a moving CAD camera, progressive block placement, a checked material schedule, dimensions and a separate native DWG readback. The eight-stage walkthrough is a visualization of the mounting-plate design and geometric verification workflow, not an electrically validated schematic or a recording of the AutoCAD interface.
 
-[Static preview (no animation)](docs/assets/panel-demo-poster.png) | [Run the panel example](#reproduce-the-panel-demo) | [Minimal DXF example](docs/assets/demo.gif)
+[Static preview (no animation)](docs/assets/panel-demo-poster.png) | [Run the panel example](#reproduce-the-panel-demo) | [Minimal DXF preview (static)](docs/assets/demo-poster.png) | [Minimal DXF animation](docs/assets/demo.gif)
 
 ## Why this project?
 
