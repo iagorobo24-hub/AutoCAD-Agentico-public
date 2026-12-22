@@ -24,3 +24,11 @@ panel-output/
 ci-minimal/
 ci-panel/
 .codex/
+
+agent-demo/
+schematic-output/
+ci-agent/
+ci-schematic/
+
+panel-order-output/
+ci-panel-order/

@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "autocad-agentico": {
+      "type": "stdio",
+      "command": "/absolute/path/to/project/.venv/bin/python",
+      "args": [
+        "-m",
+        "autocad_agentico.mcp_server",
+        "--workspace",
+        "/absolute/path/to/cad-workspace"
+      ]
+    }
+  }
+}
