@@ -2,11 +2,11 @@
 
 [![Offline CI](https://github.com/iagorobo24-hub/AutoCAD-Agentico-public/actions/workflows/ci.yml/badge.svg)](https://github.com/iagorobo24-hub/AutoCAD-Agentico-public/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-red.svg)](LICENSE) [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-black.svg)](pyproject.toml)
 
-### Offline DXF core for electrical engineering
+### Agent-assisted DXF workflows for electrical engineering
 
 **Typed CAD plans. Local execution. Independent verification.**
 
-A local Python library for bounded DXF editing, built for agent-assisted workflows without a live CAD session. Synthetic geometry only in the included demonstration.
+A local Python library, CLI and optional MCP server for bounded DXF editing, built for agent-assisted workflows without a live CAD session. Synthetic geometry only in the included demonstration.
 
 **ES:** Biblioteca Python para editar DXF mediante operaciones tipadas, sobre copias y con una comprobación independiente del resultado. Sin iniciar AutoCAD.
 
@@ -24,6 +24,20 @@ The animation uses the actual, code-generated stage drawings: a moving CAD camer
 
 Electrical CAD revisions are repetitive but consequential: placing components, generating material schedules, tracing geometry errors and checking that an edit did not silently alter the source. Agent-assisted workflows need a deterministic execution boundary and independent readback, not just a successful save. This project exposes a typed, local DXF core so that generated operations can be checked and reproduced before a qualified engineer approves the result.
 
+## Work with your local AI agent
+
+1. Inspect a source DXF copy and record its hash, units, layers and entity handles.
+2. Ask the agent to produce a structured, schema-validated JSON plan for the requested edits.
+3. Apply the plan to a new candidate DXF; never overwrite the source.
+4. Independently reopen and verify the result, then package the plan and receipt for human review.
+
+| Workflow | Interface / resource |
+| --- | --- |
+| Start-to-finish CAD revision | [Agent workflow guide](docs/agent-workflow.md) |
+| Ask Codex / Claude / OpenCode | [Portable skill](skills/autocad-agentico/SKILL.md) and [request template](examples/agent-request.md) |
+| Reuse generic electrical schematic templates | [Templates and synthetic schematic](docs/templates.md) |
+| Connect through local MCP | [MCP configuration and constraints](docs/mcp.md) |
+
 ## Quick start (Python 3.10+)
 
 ```powershell
@@ -34,6 +48,39 @@ python -m venv .venv
 ```
 
 On Linux/macOS, substitute `.venv/bin/python`. Initial dependency installation may require internet. After installation, the example and tests operate locally. The demonstration uses a new output directory; do not point it at existing project files. Open `output/synthetic-result.dxf` in a DXF-compatible CAD viewer for visual inspection.
+
+## Run the agent workflow demo
+
+After installing the package, run:
+
+    python examples/agent_workflow_demo.py agent-demo
+
+This creates a fictional existing DXF, inspection JSON, a typed plan, a validation result, a separate candidate DXF and an independent verification receipt. Source hash remains unchanged. Repeat the workflow with a new output name:
+
+    python -m autocad_agentico inspect agent-demo/source.dxf --entities
+    python -m autocad_agentico validate agent-demo/source.dxf agent-demo/plan.json
+    python -m autocad_agentico apply agent-demo/source.dxf agent-demo/plan.json agent-demo/candidate-02.dxf --receipt agent-demo/receipt-02.json
+    python -m autocad_agentico verify agent-demo/source.dxf agent-demo/plan.json agent-demo/candidate-02.dxf
+
+The CLI emits structured JSON. A successful response represents geometric readback only; actual construction clearance requires qualified human review. See the [full agent workflow](docs/agent-workflow.md).
+
+## Reuse the schematic template
+
+    python examples/schematic_demo.py schematic-output --channels 3
+
+Illustrative channels, generic component symbols, terminal labels, a neutral A4 frame and a plan/receipt generated from fictional data. This is a geometric demonstration, not a design for installation. See [templates](docs/templates.md).
+
+**Native CAD observation:** the three-channel synthetic schematic was saved as DWG 2018 and reopened in AutoCAD 2021 Core Console. The reopened drawing contained 12 block inserts and reported 0 audit errors; both console processes exited successfully. This was an external compatibility check on a copy, not a feature of this offline package or approval of the installation.
+
+![Actual synthetic A4 schematic rendered from the generated DXF, three conceptual channels and editable symbol tags](docs/assets/schematic-demo.png)
+
+## Parameterize a mounting plate from JSON
+
+Copy [the fictional panel order](examples/panel-order.example.json), change its declared component tags, enclosure dimensions, rail positions, channels and groups, and run:
+
+    python examples/panel_order_demo.py examples/panel-order.example.json panel-order-output
+
+This uses the deterministic placement solver and bounded fictional footprints to produce a separate DXF, typed plan, placement data, BOM and verification report. Unknown references or incomplete placement reject the request; it is not manufacturer selection or electrical design approval. The included JSON is a reusable demonstration input, not a real catalogue.
 
 ## Reproduce the panel demo
 
@@ -69,22 +116,29 @@ For the original step-by-step visualization and vector PDF, run the earlier rend
 | Apply typed edits to a separate DXF | Available offline |
 | Independently verify supported operations | Available offline |
 | Native DWG write / AutoCAD live control | Not included |
-| MCP server / external integrations | Not included |
+| Local CLI (inspection, validation, apply, verify) | Available offline |
+| Optional MCP server over stdio | Available with the MCP extra; workspace constrained |
+| Reusable generic A4 / schematic template | Available with synthetic demo |
+| JSON-driven mounting plate placement | Available with fictional catalogue and verified BOM |
+| External production integrations | Not included |
 | Electrical design approval | Requires qualified human review |
 
 ## Limitations
 
-This is an isolated, reviewed subset, not a feature-complete export of another application. It has no native DWG writer, native CAD automation, external integration server, manufacturer assets, customer models, private catalogues or production deployment. It does not certify CAD compatibility, safety, electrical compliance, or readiness for construction. Native CAD validation requires separate human review. Keep source drawings immutable; prepare the original, plan, resulting drawing, and verification checks for the reviewer before approving a revision.
+This is an isolated, reviewed subset, not a feature-complete export of another application. It has no native DWG writer, live AutoCAD driver, hosted service, manufacturer assets, customer models, private catalogues or production deployment. The optional MCP server is a local stdio interface, not a system-level sandbox or authority to publish. It does not certify CAD compatibility, safety, electrical compliance, or readiness for construction. Native CAD validation requires separate human review. Keep source drawings immutable; prepare the original, plan, resulting drawing, and verification checks for the reviewer before approving a revision.
 
 ## Architecture
 
 ```mermaid
 flowchart TD
-  A[Typed plan] --> B[Contract validation]
+  I[Local agent: CLI or stdio MCP] --> A[Typed plan]
+  T[Generic templates] --> A
+  A --> B[Contract and source hash validation]
   B --> C[Offline DXF adapter]
   C --> D[Separate output drawing]
   D --> E[Independent readback]
   E --> F[Verified geometry or explicit rejection]
+  F --> H[Human review packet]
 ```
 
 The validation stage rejects unsupported or invalid operations. The source remains separate from the output, which is independently reopened and checked.
@@ -93,7 +147,7 @@ The validation stage rejects unsupported or invalid operations. The source remai
 
 ## Verification
 
-The synthetic demonstration was executed successfully on Python 3.12 with ezdxf 1.4.5. The public-scope offline suite ran **418 passed in 4.00 s** using pytest 9.1.1. The package was also built and installed into an isolated temporary target without downloading dependencies; the synthetic demonstration passed again. The reported counts are measured local results; the workflow badge above shows the separate hosted CI status. Test assertions validate rejection paths, typed operations and geometric readback. A passing offline suite does not establish native DWG fidelity; the demo is not an electrical construction drawing.
+The synthetic demonstration was executed successfully on Python 3.12 with ezdxf 1.4.5. The v0.1.0 baseline ran **418 tests successfully** locally and on the Windows/Linux CI matrix. The v0.2 candidate passed **504 tests locally**, including the official SDK stdio round trip and template/JSON order regressions. See the current CI badge for the version-specific hosted status. The package was also built and installed into an isolated temporary target without downloading dependencies; the synthetic demonstration passed again. The reported counts are measured local results; the workflow badge above shows the separate hosted CI status. Test assertions validate rejection paths, typed operations and geometric readback. A passing offline suite does not establish native DWG fidelity; the demo is not an electrical construction drawing.
 
 ## License
 

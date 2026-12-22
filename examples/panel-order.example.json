@@ -1,0 +1,171 @@
+{
+  "synthetic": true,
+  "order": {
+    "project_id": "PANEL-DEMO",
+    "revision": "00",
+    "profile_version": "V1",
+    "enclosure_reference": "ENC-DEMO",
+    "units": "mm",
+    "plate_width": 600,
+    "plate_height": 720,
+    "components": [
+      {
+        "manufacturer": "DEMO_VENDOR",
+        "reference": "MAIN",
+        "tags": [
+          "Q0"
+        ],
+        "group": "power"
+      },
+      {
+        "manufacturer": "DEMO_VENDOR",
+        "reference": "MCB",
+        "tags": [
+          "Q1",
+          "Q2",
+          "Q3"
+        ],
+        "group": "power"
+      },
+      {
+        "manufacturer": "DEMO_VENDOR",
+        "reference": "PSU",
+        "tags": [
+          "PS1"
+        ],
+        "group": "power"
+      },
+      {
+        "manufacturer": "DEMO_VENDOR",
+        "reference": "CONTACT",
+        "tags": [
+          "K1",
+          "K2"
+        ],
+        "group": "power"
+      },
+      {
+        "manufacturer": "DEMO_VENDOR",
+        "reference": "CPU",
+        "tags": [
+          "PLC1"
+        ],
+        "group": "control"
+      },
+      {
+        "manufacturer": "DEMO_VENDOR",
+        "reference": "IO",
+        "tags": [
+          "DI1",
+          "DO1"
+        ],
+        "group": "control"
+      },
+      {
+        "manufacturer": "DEMO_VENDOR",
+        "reference": "RELAY",
+        "tags": [
+          "KA1",
+          "KA2",
+          "KA3",
+          "KA4"
+        ],
+        "group": "control"
+      },
+      {
+        "manufacturer": "DEMO_VENDOR",
+        "reference": "TERM",
+        "tags": [
+          "X1",
+          "X2",
+          "X3",
+          "X4",
+          "X5",
+          "X6",
+          "X7",
+          "X8",
+          "X9",
+          "X10",
+          "X11",
+          "X12"
+        ],
+        "group": "terminal"
+      }
+    ]
+  },
+  "mounting": {
+    "version": "V1",
+    "margin_mm": 20,
+    "gap_x_mm": 6,
+    "gap_y_mm": 12,
+    "rails": [
+      {
+        "rail_id": "DIN-1",
+        "y_mm": 535,
+        "x_start_mm": 65,
+        "x_end_mm": 535,
+        "band_height_mm": 110
+      },
+      {
+        "rail_id": "DIN-2",
+        "y_mm": 330,
+        "x_start_mm": 65,
+        "x_end_mm": 535,
+        "band_height_mm": 110
+      },
+      {
+        "rail_id": "DIN-3",
+        "y_mm": 125,
+        "x_start_mm": 65,
+        "x_end_mm": 535,
+        "band_height_mm": 110
+      }
+    ],
+    "channels": [
+      {
+        "x0": 22,
+        "y0": 95,
+        "x1": 52,
+        "y1": 670
+      },
+      {
+        "x0": 548,
+        "y0": 95,
+        "x1": 578,
+        "y1": 670
+      },
+      {
+        "x0": 65,
+        "y0": 480,
+        "x1": 535,
+        "y1": 510
+      },
+      {
+        "x0": 65,
+        "y0": 275,
+        "x1": 535,
+        "y1": 305
+      },
+      {
+        "x0": 65,
+        "y0": 70,
+        "x1": 535,
+        "y1": 100
+      }
+    ],
+    "exclusions": [],
+    "group_order": [
+      "power",
+      "control",
+      "terminal"
+    ],
+    "group_rails": {
+      "power": "DIN-1",
+      "control": "DIN-2",
+      "terminal": "DIN-3"
+    },
+    "center_on_rail": true,
+    "allow_rotation": false,
+    "group_gap_mm": 0
+  }
+}
