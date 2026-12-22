@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Support and troubleshooting
+    url: https://github.com/iagorobo24-hub/AutoCAD-Agentico-public/blob/main/SUPPORT.md
+    about: Installation and safe-use troubleshooting.
+  - name: Report a security vulnerability privately
+    url: https://github.com/iagorobo24-hub/AutoCAD-Agentico-public/blob/main/SECURITY.md
+    about: Do not post exploit details or sensitive information in public issues.

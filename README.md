@@ -12,13 +12,52 @@ A local Python library, CLI and optional MCP server for bounded DXF editing, bui
 
 **Engineering prototype:** intended for transparent, reviewable CAD workflows, not for unreviewed deployment or construction.
 
+## Quick start in about five minutes
+
+You need Git and Python 3.10 or later. No AutoCAD license, AI account or API key is needed. The first dependency download requires internet. Use a new directory and a virtual environment.
+
+**Windows (PowerShell)**
+
+```powershell
+git clone https://github.com/iagorobo24-hub/AutoCAD-Agentico-public.git
+cd AutoCAD-Agentico-public
+python -m venv .venv
+.venv/Scripts/python.exe -m pip install .
+.venv/Scripts/python.exe examples/agent_workflow_demo.py agent-demo
+```
+
+**Linux / macOS (shell)**
+
+```sh
+git clone https://github.com/iagorobo24-hub/AutoCAD-Agentico-public.git
+cd AutoCAD-Agentico-public
+python3 -m venv .venv
+.venv/bin/python -m pip install .
+.venv/bin/python examples/agent_workflow_demo.py agent-demo
+```
+
+The expected summary includes `source_unchanged: true`, `operations: 4`, `validation: validated`, and `application` / `verification: verified`. Open `agent-demo/candidate.dxf` in a DXF-compatible viewer and compare it with `source.dxf`. Keep `plan.json`, `receipt.json`, `independent-verification.json` and `review-summary.json` with the candidate. A passing result means **geometric verification, not electrical or construction approval**.
+
+If you repeat the demo, choose a fresh output directory (such as `agent-demo-02`). If Python is not found, install Python 3.10+ and use its actual interpreter path. See the [complete workflow](docs/agent-workflow.md) and [support guide](SUPPORT.md) for path, unit, hash and overwrite diagnostics.
+
+**Optional: connect a local MCP client** after the CLI demo succeeds. Install the extra using the same interpreter, e.g. `.venv/Scripts/python.exe -m pip install ".[mcp]"` on Windows or `.venv/bin/python -m pip install ".[mcp]"` on Linux/macOS. Then run `examples/mcp_smoke.py agent-demo` with that interpreter for a read-only stdio smoke test. Use `--exercise-write` only to test writing another new synthetic candidate. See the [MCP guide](docs/mcp.md) for host setup and security boundaries.
+
+## See the workflow
+
+![Static CAD preview of the synthetic mounting plate, DIN rails, component tags, cable ducts and dimensions](docs/assets/panel-demo-poster.png)
+
+<details>
+<summary>Watch the eight-stage animated walkthrough (GIF, 6 MB; optional motion)</summary>
+
 ![Eight-stage red, black and white CAD walkthrough: animated component placement, close-ups, dimensioned mounting plate, BOM and native DWG readback](docs/assets/panel-demo.gif)
+
+</details>
 
 **26/26 components placed · 571 typed CAD operations · 586 readback checks · 0 layout violations**
 
 The animation uses the actual, code-generated stage drawings: a moving CAD camera, progressive block placement, a checked material schedule, dimensions and a separate native DWG readback. The eight-stage walkthrough is a visualization of the mounting-plate design and geometric verification workflow, not an electrically validated schematic or a recording of the AutoCAD interface.
 
-[Static preview (no animation)](docs/assets/panel-demo-poster.png) | [Run the panel example](#reproduce-the-panel-demo) | [Minimal DXF example](docs/assets/demo.gif)
+[Static preview (no animation)](docs/assets/panel-demo-poster.png) | [Run the panel example](#reproduce-the-panel-demo) | [Minimal DXF preview (static)](docs/assets/demo-poster.png) | [Minimal DXF animation](docs/assets/demo.gif)
 
 ## Why this project?
 
@@ -38,24 +77,13 @@ Electrical CAD revisions are repetitive but consequential: placing components, g
 | Reuse generic electrical schematic templates | [Templates and synthetic schematic](docs/templates.md) |
 | Connect through local MCP | [MCP configuration and constraints](docs/mcp.md) |
 
-## Quick start (Python 3.10+)
-
-```powershell
-python -m venv .venv
-.venv\Scripts\python -m pip install -e ".[dev]"
-.venv\Scripts\python examples/demo.py output
-.venv\Scripts\python -m pytest -q
-```
-
-On Linux/macOS, substitute `.venv/bin/python`. Initial dependency installation may require internet. After installation, the example and tests operate locally. The demonstration uses a new output directory; do not point it at existing project files. Open `output/synthetic-result.dxf` in a DXF-compatible CAD viewer for visual inspection.
-
 ## Run the agent workflow demo
 
 After installing the package, run:
 
     python examples/agent_workflow_demo.py agent-demo
 
-This creates a fictional existing DXF, inspection JSON, a typed plan, a validation result, a separate candidate DXF and an independent verification receipt. Source hash remains unchanged. Repeat the workflow with a new output name:
+This creates a fictional existing DXF, inspection JSON, a typed plan, a validation result, a separate candidate DXF and an independent verification receipt. Source hash remains unchanged. Repeat the workflow with a new output name using the virtual-environment interpreter above (the examples below use `python` as shorthand):
 
     python -m autocad_agentico inspect agent-demo/source.dxf --entities
     python -m autocad_agentico validate agent-demo/source.dxf agent-demo/plan.json
@@ -148,6 +176,12 @@ The validation stage rejects unsupported or invalid operations. The source remai
 ## Verification
 
 The synthetic demonstration was executed successfully on Python 3.12 with ezdxf 1.4.5. The v0.1.0 baseline ran **418 tests successfully** locally and on the Windows/Linux CI matrix. The v0.2 candidate passed **504 tests locally**, including the official SDK stdio round trip and template/JSON order regressions. See the current CI badge for the version-specific hosted status. The package was also built and installed into an isolated temporary target without downloading dependencies; the synthetic demonstration passed again. The reported counts are measured local results; the workflow badge above shows the separate hosted CI status. Test assertions validate rejection paths, typed operations and geometric readback. A passing offline suite does not establish native DWG fidelity; the demo is not an electrical construction drawing.
+
+## Community and support
+
+- [Contribution guide](CONTRIBUTING.md) and [community expectations](CODE_OF_CONDUCT.md).
+- [Open a synthetic bug report or feature proposal](https://github.com/iagorobo24-hub/AutoCAD-Agentico-public/issues/new/choose).
+- [Support and troubleshooting](SUPPORT.md) and [private security reporting](SECURITY.md).
 
 ## License
 
