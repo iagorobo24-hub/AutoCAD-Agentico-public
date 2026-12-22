@@ -1,0 +1,63 @@
+name: Bug report (synthetic reproduction)
+description: Report an offline CLI, DXF, verification or local MCP defect.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |-
+        Use fictional geometry only. Do not upload client CAD, credentials, personal paths or production files. For vulnerabilities, follow SECURITY.md instead.
+  - type: input
+    id: version
+    attributes:
+      label: Project version or commit SHA
+      placeholder: v0.2.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: OS, Python and ezdxf versions
+      placeholder: Windows 11 / Python 3.12 / ezdxf 1.4.5
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Affected interface
+      options:
+        - CLI
+        - Local MCP
+        - Templates / panel layout
+        - Python API
+        - Documentation / installation
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal synthetic reproduction
+      description: Commands, synthetic plan or sample, and steps to reproduce. Strip personal information and local paths.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result and structured error
+      description: Include status, error code and failing check names if available. Redact source/output names if sensitive.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Submission checklist
+      options:
+        - label: All material is synthetic or explicitly cleared for public distribution; no credentials, client drawings or personal data are included.
+          required: true
+        - label: I understand that geometric verification does not establish electrical safety or construction approval.
+          required: true

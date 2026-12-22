@@ -83,6 +83,22 @@ For older OpenCode v1, put the server directly under the mcp object, without the
 
 These are examples for the documented host configuration formats, not a claim that every version of each host has been exercised with this repository. The test suite below exercises the official SDK client and server directly over stdio.
 
+## Quick stdio smoke test
+
+After the [README quickstart](../README.md#quick-start-in-about-five-minutes) has generated the `agent-demo` synthetic workspace, install the MCP extra in the same virtual environment. Run with that environment's Python interpreter (shown as `python` below):
+
+```sh
+python examples/mcp_smoke.py agent-demo
+```
+
+This opens a real SDK stdio session, lists precisely the three read-only tools, and inspects and validates the demo. No AI provider or host is required. Expect JSON with `status: PASS`, `mode: read-only`, and unchanged source and plan hashes. For a separate, explicit write exercise:
+
+```sh
+python examples/mcp_smoke.py agent-demo --exercise-write
+```
+
+The second command starts a write-enabled local server for the synthetic workspace, creates a new `mcp-candidate.dxf` and `mcp-receipt.json`, independently verifies it, and confirms that a repeat call is rejected. Run it only on a fresh synthetic workspace. The script never silently enables writing in a real host configuration. These checks do not certify electrical design.
+
 ## Example request sequence
 
 Prepare the synthetic electrical example using the repository demo, then register its output directory as the workspace. It must contain a source DXF and the corresponding plan JSON. In the example requests below, substitute their actual workspace-relative names for base.dxf and plan.json:

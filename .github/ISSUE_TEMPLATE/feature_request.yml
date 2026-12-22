@@ -1,0 +1,33 @@
+name: Feature or workflow proposal
+description: Propose a focused, reproducible improvement to offline CAD workflows.
+title: "[Feature]: "
+body:
+  - type: markdown
+    attributes:
+      value: Describe a general workflow using fictional examples. Avoid proprietary templates, confidential drawings and secrets.
+  - type: textarea
+    id: goal
+    attributes:
+      label: User problem and intended workflow
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change and alternatives
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Verifiable acceptance criteria
+      description: What should be tested? Include source preservation, rejection behavior or readback checks when relevant.
+    validations:
+      required: true
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Public submission
+      options:
+        - label: This proposal contains no client data, proprietary assets, credentials or sensitive details.
+          required: true
