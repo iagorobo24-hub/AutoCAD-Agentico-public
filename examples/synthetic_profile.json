@@ -1,0 +1,12 @@
+{
+  "version": "1.0",
+  "units": "mm",
+  "autocad_version": "2021",
+  "description": "Fictional geometry-only demo profile; not a corporate template",
+  "page_mm": [
+    210,
+    148
+  ],
+  "border_mm": 10,
+  "label": "SYNTHETIC EXAMPLE"
+}
